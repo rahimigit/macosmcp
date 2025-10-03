@@ -16,12 +16,7 @@ from mcp.server.fastmcp import FastMCP
 logger = logging.getLogger(__name__)
 
 # Initialize MCP Server
-mcp = FastMCP(
-    name="window-screenshot",
-    description="MCP server for capturing window screenshots",
-    version="1.0.0",
-    initialize_timeout=5
-)
+mcp = FastMCP("window-screenshot")
 
 # Create FastAPI app
 app = FastAPI(

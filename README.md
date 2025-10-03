@@ -65,7 +65,7 @@ await type_text("Hello, World!")
 Install `macos_screen_mcp` via pip:
 
 ```bash
-pip install git+ssh://git@github.com/jhead/macos-screen-mcp.git
+pip install git+https://github.com/rahimigit/macosmcp.git
 ```
 
 After installation, you can run it as a script using:
@@ -78,15 +78,45 @@ python -m macos_screen_mcp
 
 ### Configure
 
-Add to your Claude or Cursor settings:
+For Claude Desktop, add the following to your `claude_desktop_config.json` file:
 
 ```json
-"mcpServers": {
- "macos-screen": {
-    "name": "macos-screen",
-    "url": "http://localhost:8000/sse",
-    "description": "MCP server for capturing window screenshots",
-    "version": "1.0.0"
+{
+  "mcpServers": {
+    "macos-screen": {
+      "command": "python",
+      "args": ["-m", "macos_screen_mcp"],
+      "env": {}
+    }
+  }
+}
+```
+
+Or if you installed in a virtual environment, use the full path:
+
+```json
+{
+  "mcpServers": {
+    "macos-screen": {
+      "command": "/path/to/your/venv/bin/python",
+      "args": ["-m", "macos_screen_mcp"],
+      "env": {}
+    }
+  }
+}
+```
+
+For HTTP mode (if you prefer to run the server separately):
+
+```json
+{
+  "mcpServers": {
+    "macos-screen": {
+      "name": "macos-screen",
+      "url": "http://localhost:8000/sse",
+      "description": "MCP server for capturing window screenshots",
+      "version": "1.0.0"
+    }
   }
 }
 ```
